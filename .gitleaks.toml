@@ -1,0 +1,11 @@
+# gitleaks-Konfiguration für den Secret-Scan (.github/workflows/secret-scan.yml)
+# Standardregeln von gitleaks verwenden, nur bekannte Test-Fixtures ausnehmen.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Bekannte, absichtlich öffentliche Test-Fixtures aus dem Upstream-Projekt"
+paths = [
+  # Testschlüssel für OIDC/JWT-Tests (kein echtes Geheimnis)
+  '''^tests/Helpers/OidcJwtHelper\.php$''',
+]

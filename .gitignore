@@ -34,3 +34,44 @@ phpstan.neon
 esbuild-meta.json
 .phpactor.json
 /*.zip
+
+# --- Datenschutz / Secrets (Apotheken-Fork) ---
+# Umgebungs- und Konfigurationsdateien mit Zugangsdaten
+.env.*
+!.env.example
+!.env.example.complete
+*.local
+auth.json
+# Schlüssel und Zertifikate
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.csr
+id_rsa*
+id_ed25519*
+# Datenbank-Dumps, Backups und lokale Datenbanken
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+!/dev/docker/init.db/
+!/dev/docker/init.db/*.sql
+# Hochgeladene Dateien, Medien, Exporte, Logs (können personenbezogene Daten enthalten)
+/public/uploads/*
+!/public/uploads/.gitignore
+!/public/uploads/.htaccess
+/storage/uploads/**
+!/storage/uploads/**/
+!/storage/uploads/**/.gitignore
+/storage/backups/*
+!/storage/backups/.gitignore
+/storage/logs/*
+!/storage/logs/.gitignore
+*.log
+# Lokale Claude-Code-Einstellungen
+.claude/settings.local.json
